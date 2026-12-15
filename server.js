@@ -123,11 +123,17 @@ function roomForSocket(socket) {
   const code = socket.data.roomCode;
   return code ? rooms.get(code) : null;
 }
+function promoteHostIfNeeded(room) {
+  if (room.players.get(room.hostId)?.connected) return;
+  const nextHost = [...room.players.values()].find(player => player.connected);
+  if (nextHost) room.hostId = nextHost.id;
+}
 function leaveRoom(socket) {
   const room = roomForSocket(socket);
   if (!room) return;
   const p = room.players.get(socket.data.playerId);
   if (p) p.connected = false;
+  promoteHostIfNeeded(room);
   socket.leave(room.code);
   socket.data.roomCode = null;
   emitState(room);
@@ -567,6 +573,7 @@ io.on("connection", socket => {
     if (!room) return;
     const p = room.players.get(socket.data.playerId);
     if (p) p.connected = false;
+    promoteHostIfNeeded(room);
     emitState(room);
     if (![...room.players.values()].some(x => x.connected)) {
       clearRoomTimer(room);
