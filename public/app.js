@@ -97,7 +97,7 @@ function getName() {
 }
 async function loadNetworkInfo() {
   try {
-    const response = await fetch("/api/info", {cache:"no-store"});
+    const response = await fetch("./api/info", {cache:"no-store"});
     if (!response.ok) throw new Error("Network info unavailable");
     networkInfo = await response.json();
   } catch {
@@ -132,7 +132,7 @@ function networkPanel() {
           ${unique.map(url => `<div class="address-row"><code>${esc(url)}</code><button type="button" data-copy="${esc(url)}">کپی آدرس</button></div>`).join("")}
         </div>
         <div class="qr-line">
-          <img src="/api/qr?text=${encodeURIComponent(preferredAccessUrl())}" alt="QR اتصال محلی" loading="lazy">
+          <img src="./api/qr?text=${encodeURIComponent(preferredAccessUrl())}" alt="QR اتصال محلی" loading="lazy">
           <p>با گوشی QR را اسکن کن تا صفحه AMP در همان شبکه باز شود. اگر چند آدرس می‌بینی، آدرس مربوط به هات‌اسپات فعال را انتخاب کن.</p>
         </div>
       ` : `<div class="empty-note">هنوز آدرس شبکه پیدا نشده است. Wi-Fi یا Hotspot لپ‌تاپ را روشن کن و صفحه را تازه‌سازی کن.</div>`}
@@ -143,6 +143,10 @@ function networkPanel() {
 }
 
 function renderHome() {
+  const staticNotice = window.AMP_STATIC_PREVIEW ? `
+    <div class="notice notice-warning static-preview-notice">
+      این لینک نسخه پیش‌نمایش AMP روی GitHub Pages است. ظاهر سایت روی گوشی قابل مشاهده است، اما برای مسابقه چندنفره و اتصال هات‌اسپات باید سرور محلی روی لپ‌تاپ اجرا شود.
+    </div>` : "";
   app.innerHTML = `
     <section class="hero">
       <div>
@@ -155,6 +159,7 @@ function renderHome() {
         <div class="hero-label">CONNECT · COMPETE · WIN</div>
       </div>
     </section>
+    ${staticNotice}
 
     <div class="section-heading">
       <div><h2>انتخاب بازی</h2><p>برای هر بازی، اتاق و مسابقه مستقل ساخته می‌شود.</p></div>
@@ -204,7 +209,7 @@ function roomSidebar() {
         <div class="room-code-wrap"><div class="room-code">${esc(room.code)}</div><button class="secondary-button" type="button" data-copy="${esc(room.code)}">کپی کد</button></div>
         <p class="panel-subtitle" style="margin:10px 0 0">این کد را برای بازیکنان بفرست. آن‌ها باید ابتدا به آدرس محلی AMP وصل شوند.</p>
         <div class="qr-line">
-          <img src="/api/qr?text=${encodeURIComponent(address)}" alt="QR آدرس سرور">
+          <img src="./api/qr?text=${encodeURIComponent(address)}" alt="QR آدرس سرور">
           <p>اسکن QR برای بازکردن AMP روی دستگاه دیگر. سپس کد اتاق را وارد کنند.</p>
         </div>
       </section>
