@@ -1,0 +1,19 @@
+{
+  "name": "amp-local-multiplayer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AMP - offline-first local multiplayer game hub for Wi-Fi and mobile hotspots",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}
