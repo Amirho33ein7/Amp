@@ -610,4 +610,4 @@ if (require.main === module) server.listen(PORT, "0.0.0.0", () => {
   console.log("  Keep this terminal open while playing.");
 });
 
-module.exports = { server, io, rooms, networkAddresses, initialBG, bgSingleMoves, bgApply, getBestTurnMoves, checkXO };
+module.exports = { server, io, rooms, networkAddresses, QUESTIONS, initialBG, bgSingleMoves, bgApply, getBestTurnMoves, checkXO, startPenalty, setPenaltyRoles, publicRoom };
