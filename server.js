@@ -109,7 +109,7 @@ function publicRoom(room) {
       board:s.board.slice(), bar:s.bar.slice(), off:s.off.slice(),
       turnId:s.turnId, dice:s.dice ? s.dice.slice() : null,
       winnerId:s.winnerId, phase:s.phase,
-      legalMoves:s.dice ? getBestTurnMoves(s, s.turnId) : [],
+      legalMoves:s.dice ? getBestTurnMoves(s, [...room.players.keys()].indexOf(s.turnId)) : [],
       lastRoll:s.lastRoll, lastMove:s.lastMove
     };
   }
@@ -485,6 +485,7 @@ io.on("connection", socket => {
     if (s.answers[id]) return;
     const choice = Number(payload?.choice);
     if (!Number.isInteger(choice) || choice < 0 || choice > 3 || !room.players.has(id)) return;
+    if (Date.now() > s.deadline) { finishQuizQuestion(room); return; }
     s.answers[id] = {choice, at:Date.now()};
     if (Object.keys(s.answers).length >= room.players.size) finishQuizQuestion(room);
     else emitState(room);
@@ -574,7 +575,7 @@ io.on("connection", socket => {
   });
 });
 
-server.listen(PORT, "0.0.0.0", () => {
+if (require.main === module) server.listen(PORT, "0.0.0.0", () => {
   console.log("");
   console.log("  AMP — Local Multiplayer");
   console.log("  Local:  http://localhost:" + PORT);
@@ -584,4 +585,4 @@ server.listen(PORT, "0.0.0.0", () => {
   console.log("  Keep this terminal open while playing.");
 });
 
-module.exports = { server, io, rooms, networkAddresses };
+module.exports = { server, io, rooms, networkAddresses, initialBG, bgSingleMoves, bgApply, getBestTurnMoves, checkXO };
