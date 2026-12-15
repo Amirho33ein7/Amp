@@ -277,6 +277,7 @@ function renderQuiz(s) {
     return `<div class="game-stage"><div class="stage-top"><div><h2>Quiz Battle</h2><p>پایان مسابقه</p></div><span class="pill">نتیجه نهایی</span></div>
       <div class="waiting-state"><div class="waiting-icon">🏆</div><h3>مسابقه تمام شد!</h3><p>رتبه‌بندی نهایی بر اساس پاسخ‌های صحیح و سرعت پاسخ‌گویی.</p></div>
       <div class="leaderboard">${s.leaderboard.map((p,i)=>`<div class="leader-row"><span class="leader-rank">${i+1}</span><b>${esc(p.name)}</b><span>${p.score} امتیاز</span></div>`).join("")}</div>
+      ${room.hostId===myId ? '<button class="primary-button full" type="button" data-action="quiz-restart">مسابقه دوباره</button>' : '<p class="panel-subtitle" style="text-align:center;margin-top:12px">منتظر میزبان برای مسابقه بعدی بمان.</p>'}
     </div>`;
   }
   const q = s.question;
@@ -315,7 +316,7 @@ function renderPenalty(s) {
     const r = s.reveal;
     result = `<div class="penalty-result ${r.goal ? "goal" : "save"}"><strong>${r.goal ? "⚽ گل!" : "🧤 مهار شد!"}</strong><span>${esc(r.shooterName)} · شوت ${["چپ","وسط","راست"][r.shooterChoice]} · شیرجه ${["چپ","وسط","راست"][r.keeperChoice]}</span></div>`;
   } else if (s.phase === "finished") {
-    result = `<div class="penalty-result ${s.winnerId === myId ? "goal" : "save"}"><strong>${s.winnerId ? (s.winnerId === myId ? "🏆 تو برنده شدی!" : "مسابقه تمام شد") : "بازی مساوی شد"}</strong><span>نتیجه نهایی: ${ownGoals} - ${opponentGoals}</span></div>`;
+    result = `<div class="penalty-result ${s.winnerId === myId ? "goal" : "save"}"><strong>${s.winnerId ? (s.winnerId === myId ? "🏆 تو برنده شدی!" : "مسابقه تمام شد") : "بازی مساوی شد"}</strong><span>نتیجه نهایی: ${ownGoals} - ${opponentGoals}</span></div>${room.hostId===myId ? '<button class="primary-button full" type="button" data-action="penalty-restart">ضربات دوباره</button>' : '<p class="panel-subtitle" style="text-align:center">منتظر میزبان برای مسابقه بعدی بمان.</p>'}`;
   }
   const zones = ["چپ","وسط","راست"];
   const choiceButtons = isChoosing ? zones.map((zone,i)=>`
@@ -481,6 +482,8 @@ document.addEventListener("click", event => {
     case "refresh-network": return loadNetworkInfo();
     case "help": return helpDialog.showModal();
     case "xo-restart": return socket.emit("xo:restart");
+    case "quiz-restart": return socket.emit("quiz:restart");
+    case "penalty-restart": return socket.emit("penalty:restart");
     case "bg-roll": return socket.emit("bg:roll");
     case "bg-restart": return socket.emit("bg:restart");
   }
