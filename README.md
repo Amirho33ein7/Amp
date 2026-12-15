@@ -73,6 +73,10 @@ The room screen also displays a QR code for the server URL.
 - **Backgammon:** 2 players, 24 points, dice, bar, hitting, legal movement, bearing off and server-side move validation.
 - **Tic Tac Toe:** 2 players, synchronized turns, winner / draw detection and rematch.
 
+
+
+If you switch between a phone hotspot and a Wi-Fi router, the laptop can receive a different IP address. Restart AMP or refresh the home page's network-address list, then share the new LAN URL.
+
 ## Hotspot connectivity troubleshooting
 
 All devices must be on the **same local network**, not merely connected to the internet through different networks.
