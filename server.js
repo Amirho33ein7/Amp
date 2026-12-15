@@ -497,6 +497,15 @@ io.on("connection", socket => {
     else emitState(room);
   });
 
+  socket.on("quiz:restart", () => {
+    const room = roomForSocket(socket);
+    if (!room || room.game !== "quiz" || socket.data.playerId !== room.hostId) return;
+    clearRoomTimer(room);
+    room.gameState = newQuizState(room);
+    room.status = "playing";
+    startQuizQuestion(room);
+  });
+
   socket.on("penalty:choose", payload => {
     const room = roomForSocket(socket), s = room?.gameState, id = socket.data.playerId;
     if (!room || room.game !== "penalty" || room.status !== "playing" || !s || s.phase !== "choosing") return;
@@ -506,6 +515,15 @@ io.on("connection", socket => {
     s.choices[id] = zone;
     if (Object.keys(s.choices).length === 2) resolvePenalty(room);
     else emitState(room);
+  });
+
+  socket.on("penalty:restart", () => {
+    const room = roomForSocket(socket);
+    if (!room || room.game !== "penalty" || socket.data.playerId !== room.hostId) return;
+    clearRoomTimer(room);
+    startPenalty(room);
+    room.status = "playing";
+    emitState(room);
   });
 
   socket.on("xo:move", payload => {
