@@ -19,14 +19,14 @@ if errorlevel 1 (
 )
 
 if exist "node_modules\socket.io\package.json" if exist "node_modules\qrcode\package.json" goto deps_ready
-  echo [SETUP] Installing AMP dependencies.
-  echo This first installation may need internet access.
-  call npm install
-  if errorlevel 1 (
-    echo [ERROR] Dependency installation failed.
-    pause
-    exit /b 1
-  )
+
+echo [SETUP] Installing AMP dependencies.
+echo This first installation may need internet access.
+call npm install
+if errorlevel 1 (
+  echo [ERROR] Dependency installation failed.
+  pause
+  exit /b 1
 )
 
 :deps_ready
