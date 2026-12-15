@@ -149,6 +149,11 @@ button:disabled{opacity:.42;cursor:not-allowed}
 .goal-zone.active{background:rgba(85,167,255,.35);box-shadow:inset 0 0 0 3px rgba(255,255,255,.2)}
 .goal-zone small{font-size:10px;opacity:.8}
 .keeper-glove{font-size:27px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.3))}
+
+.ball-flight{font-size:27px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4));animation:ballFly .72s cubic-bezier(.2,.8,.25,1) both}
+.keeper-dive{font-size:30px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4));animation:keeperDive .68s ease-out both}
+@keyframes ballFly{0%{opacity:0;transform:translateY(45px) scale(.5) rotate(-35deg)}55%{opacity:1;transform:translateY(-8px) scale(1.2) rotate(25deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes keeperDive{0%{opacity:0;transform:translateY(15px) rotate(0) scale(.55)}55%{opacity:1;transform:translateY(-5px) rotate(-35deg) scale(1.2)}100%{opacity:1;transform:translateY(0) rotate(-22deg) scale(1)}}
 .penalty-hint{text-align:center;color:#aebdd2;font-size:11px;line-height:1.9}
 .penalty-result{text-align:center;border-radius:14px;padding:13px;margin:14px 0;background:#0d1929;border:1px solid var(--line)}
 .penalty-result.goal{border-color:rgba(65,215,162,.4);background:rgba(65,215,162,.08)}
