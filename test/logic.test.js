@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { initialBG, bgSingleMoves, bgApply, getBestTurnMoves, checkXO } = require("../server");
+const { initialBG, bgSingleMoves, bgApply, getBestTurnMoves, checkXO, QUESTIONS, startPenalty, setPenaltyRoles, publicRoom } = require("../server");
 
 test("XO detects a horizontal win", () => {
   assert.deepEqual(checkXO(["X","X","X","","","","","",""]), [0,1,2]);
@@ -50,4 +50,46 @@ test("a checker can bear off when all own checkers are home", () => {
   state.board[5] = 1;
   const move = bgSingleMoves(state, 0, 6).find(m => m.from === 5 && m.to === "off");
   assert.ok(move);
+});
+
+test("quiz question bank has valid four-option answers", () => {
+  assert.ok(QUESTIONS.length >= 20);
+  for (const question of QUESTIONS) {
+    assert.equal(question.options?.length || question.o?.length, 4);
+    assert.ok(Number.isInteger(question.a));
+    assert.ok(question.a >= 0 && question.a < 4);
+  }
+});
+
+test("penalty roles switch after five shots", () => {
+  const room = {
+    players:new Map([["player-a",{id:"player-a"}],["player-b",{id:"player-b"}]]),
+    gameState:null
+  };
+  startPenalty(room);
+  assert.equal(room.gameState.keeperId, "player-a");
+  assert.equal(room.gameState.shooterId, "player-b");
+  room.gameState.shotIndex = 5;
+  setPenaltyRoles(room);
+  assert.equal(room.gameState.keeperId, "player-b");
+  assert.equal(room.gameState.shooterId, "player-a");
+});
+
+test("penalty choices stay hidden until both players submit", () => {
+  const room = {
+    code:"123456", game:"penalty", hostId:"player-a", status:"playing", createdAt:1,
+    players:new Map([
+      ["player-a",{id:"player-a",name:"A",connected:true}],
+      ["player-b",{id:"player-b",name:"B",connected:true}]
+    ]),
+    gameState:{
+      phase:"choosing",shotIndex:0,suddenDeath:false,extraIndex:0,
+      keeperId:"player-a",shooterId:"player-b",goals:{"player-a":0,"player-b":0},
+      choices:{"player-a":2},history:[],reveal:null,winnerId:null
+    }
+  };
+  const visible = publicRoom(room);
+  assert.equal(visible.state.submitted, 1);
+  assert.equal("choices" in visible.state, false);
+  assert.equal(visible.state.reveal, null);
 });
