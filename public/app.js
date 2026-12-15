@@ -127,12 +127,12 @@ function networkPanel() {
     <section class="connection-panel">
       <h3 class="panel-title">اتصال محلی و هات‌اسپات</h3>
       <p class="panel-subtitle">همه دستگاه‌ها باید به یک Wi-Fi یا Hotspot مشترک وصل باشند. این سرور اینترنت نمی‌خواهد.</p>
-      \${unique.length ? `
+      ${unique.length ? `
         <div class="network-addresses">
-          \${unique.map(url => `<div class="address-row"><code>\${esc(url)}</code><button type="button" data-copy="\${esc(url)}">کپی آدرس</button></div>`).join("")}
+          ${unique.map(url => `<div class="address-row"><code>${esc(url)}</code><button type="button" data-copy="${esc(url)}">کپی آدرس</button></div>`).join("")}
         </div>
         <div class="qr-line">
-          <img src="/api/qr?text=\${encodeURIComponent(preferredAccessUrl())}" alt="QR اتصال محلی" loading="lazy">
+          <img src="/api/qr?text=${encodeURIComponent(preferredAccessUrl())}" alt="QR اتصال محلی" loading="lazy">
           <p>با گوشی QR را اسکن کن تا صفحه AMP در همان شبکه باز شود. اگر چند آدرس می‌بینی، آدرس مربوط به هات‌اسپات فعال را انتخاب کن.</p>
         </div>
       ` : `<div class="empty-note">هنوز آدرس شبکه پیدا نشده است. Wi-Fi یا Hotspot لپ‌تاپ را روشن کن و صفحه را تازه‌سازی کن.</div>`}
@@ -162,14 +162,14 @@ function renderHome() {
     </div>
 
     <section class="game-grid">
-      \${Object.entries(GAMES).map(([id,g]) => `
-        <article class="game-card" style="--accent:\${g.accent};--glow:\${g.accent}">
+      ${Object.entries(GAMES).map(([id,g]) => `
+        <article class="game-card" style="--accent:${g.accent};--glow:${g.accent}">
           <div>
-            <div class="game-icon">\${g.icon}</div>
-            <h3>\${g.fa}</h3>
-            <p>\${g.desc}</p>
+            <div class="game-icon">${g.icon}</div>
+            <h3>${g.fa}</h3>
+            <p>${g.desc}</p>
           </div>
-          <div class="game-meta"><span>\${g.max}</span><button class="ghost-button" type="button" data-create-game="\${id}">ساخت اتاق ←</button></div>
+          <div class="game-meta"><span>${g.max}</span><button class="ghost-button" type="button" data-create-game="${id}">ساخت اتاق ←</button></div>
         </article>`).join("")}
     </section>
 
@@ -178,12 +178,12 @@ function renderHome() {
         <h3 class="panel-title">ورود به مسابقه</h3>
         <p class="panel-subtitle">کد شش‌رقمی اتاقی را وارد کن که میزبان برایت فرستاده است.</p>
         <label class="field-label" for="playerName">نام بازیکن</label>
-        <input class="text-input" id="playerName" maxlength="20" placeholder="مثلاً امیرحسین" value="\${esc(myName)}" autocomplete="nickname">
+        <input class="text-input" id="playerName" maxlength="20" placeholder="مثلاً امیرحسین" value="${esc(myName)}" autocomplete="nickname">
         <label class="field-label" for="roomCode">کد اتاق</label>
         <input class="text-input" id="roomCode" maxlength="6" inputmode="numeric" placeholder="مثلاً ۴۸۲۱۹۵" dir="ltr">
         <button class="primary-button full" type="button" data-action="join-room">ورود به اتاق</button>
       </div>
-      \${networkPanel()}
+      ${networkPanel()}
     </section>
     <div class="footer-note">AMP LOCAL GAME NETWORK · BUILT FOR FRIENDS</div>
   `;
@@ -201,21 +201,21 @@ function roomSidebar() {
     <aside class="room-sidebar">
       <section class="room-card">
         <div class="eyebrow">ROOM CODE</div>
-        <div class="room-code-wrap"><div class="room-code">\${esc(room.code)}</div><button class="secondary-button" type="button" data-copy="\${esc(room.code)}">کپی کد</button></div>
+        <div class="room-code-wrap"><div class="room-code">${esc(room.code)}</div><button class="secondary-button" type="button" data-copy="${esc(room.code)}">کپی کد</button></div>
         <p class="panel-subtitle" style="margin:10px 0 0">این کد را برای بازیکنان بفرست. آن‌ها باید ابتدا به آدرس محلی AMP وصل شوند.</p>
         <div class="qr-line">
-          <img src="/api/qr?text=\${encodeURIComponent(address)}" alt="QR آدرس سرور">
+          <img src="/api/qr?text=${encodeURIComponent(address)}" alt="QR آدرس سرور">
           <p>اسکن QR برای بازکردن AMP روی دستگاه دیگر. سپس کد اتاق را وارد کنند.</p>
         </div>
       </section>
       <section class="room-card">
-        <h3 class="panel-title">بازیکنان <span style="color:var(--muted);font-size:11px">(\${room.players.length}/\${room.game === "quiz" ? 8 : 2})</span></h3>
+        <h3 class="panel-title">بازیکنان <span style="color:var(--muted);font-size:11px">(${room.players.length}/${room.game === "quiz" ? 8 : 2})</span></h3>
         <div class="players-list" style="margin-top:13px">
-          \${room.players.map((p,i) => `
+          ${room.players.map((p,i) => `
             <div class="player-row">
-              <div class="avatar">\${esc(p.name.slice(0,1).toUpperCase())}</div>
-              <div class="player-info"><b>\${esc(p.name)} \${p.id === myId ? "(تو)" : ""}</b><small>\${p.connected ? "متصل" : "در حال اتصال مجدد..."}</small></div>
-              \${p.id === room.hostId ? '<span class="host-label">میزبان</span>' : '<span class="player-status">●</span>'}
+              <div class="avatar">${esc(p.name.slice(0,1).toUpperCase())}</div>
+              <div class="player-info"><b>${esc(p.name)} ${p.id === myId ? "(تو)" : ""}</b><small>${p.connected ? "متصل" : "در حال اتصال مجدد..."}</small></div>
+              ${p.id === room.hostId ? '<span class="host-label">میزبان</span>' : '<span class="player-status">●</span>'}
             </div>`).join("")}
         </div>
       </section>
@@ -234,13 +234,13 @@ function waitingStage() {
   const enough = room.game === "quiz" ? room.players.length >= 2 : room.players.length === 2;
   return `
     <div class="game-stage">
-      <div class="stage-top"><div><h2>\${game.fa}</h2><p>\${game.title}</p></div><span class="pill">در انتظار بازیکن</span></div>
+      <div class="stage-top"><div><h2>${game.fa}</h2><p>${game.title}</p></div><span class="pill">در انتظار بازیکن</span></div>
       <div class="waiting-state">
-        <div class="waiting-icon">\${game.icon}</div>
-        <h3>\${enough ? "همه آماده‌اند؟" : "منتظر بازیکن‌های دیگه..."}</h3>
-        <p>\${host ? (enough ? "می‌تونی مسابقه رو شروع کنی. با شروع بازی، بازیکن جدید وارد این مسابقه نمی‌شود." : "کد اتاق یا QR را برای دوستانت بفرست. وقتی بازیکن‌ها وارد شدند، دکمه شروع فعال می‌شود.") : "وقتی میزبان بازیکن‌های لازم را جمع کند، مسابقه را شروع می‌کند."}</p>
-        <div class="player-count">\${room.players.length} بازیکن متصل</div>
-        \${host ? `<button class="primary-button" type="button" data-action="start-game" \${enough ? "" : "disabled"}>شروع مسابقه</button>` : '<span class="pill">منتظر شروع توسط میزبان</span>'}
+        <div class="waiting-icon">${game.icon}</div>
+        <h3>${enough ? "همه آماده‌اند؟" : "منتظر بازیکن‌های دیگه..."}</h3>
+        <p>${host ? (enough ? "می‌تونی مسابقه رو شروع کنی. با شروع بازی، بازیکن جدید وارد این مسابقه نمی‌شود." : "کد اتاق یا QR را برای دوستانت بفرست. وقتی بازیکن‌ها وارد شدند، دکمه شروع فعال می‌شود.") : "وقتی میزبان بازیکن‌های لازم را جمع کند، مسابقه را شروع می‌کند."}</p>
+        <div class="player-count">${room.players.length} بازیکن متصل</div>
+        ${host ? `<button class="primary-button" type="button" data-action="start-game" ${enough ? "" : "disabled"}>شروع مسابقه</button>` : '<span class="pill">منتظر شروع توسط میزبان</span>'}
       </div>
     </div>
   `;
@@ -249,16 +249,16 @@ function roomHeader() {
   const g = GAMES[room.game];
   return `
     <div class="room-head">
-      <div><button class="back-link" type="button" data-action="leave-room">← بازگشت به بازی‌ها</button><h1 class="room-title">\${g.fa}</h1><p class="room-subtitle">\${g.title} · اتاق \${room.code}</p></div>
-      <span class="pill \${room.status === "playing" ? "live" : ""}">\${room.status === "playing" ? "● مسابقه فعال" : "اتاق انتظار"}</span>
+      <div><button class="back-link" type="button" data-action="leave-room">← بازگشت به بازی‌ها</button><h1 class="room-title">${g.fa}</h1><p class="room-subtitle">${g.title} · اتاق ${room.code}</p></div>
+      <span class="pill ${room.status === "playing" ? "live" : ""}">${room.status === "playing" ? "● مسابقه فعال" : "اتاق انتظار"}</span>
     </div>
   `;
 }
 function renderRoom() {
   app.innerHTML = roomHeader() + `
     <div class="room-layout">
-      <section class="room-main">\${room.status === "waiting" ? waitingStage() : renderGameStage()}</section>
-      \${roomSidebar()}
+      <section class="room-main">${room.status === "waiting" ? waitingStage() : renderGameStage()}</section>
+      ${roomSidebar()}
     </div>
   `;
 }
@@ -276,7 +276,7 @@ function renderQuiz(s) {
   if (s.phase === "finished") {
     return `<div class="game-stage"><div class="stage-top"><div><h2>Quiz Battle</h2><p>پایان مسابقه</p></div><span class="pill">نتیجه نهایی</span></div>
       <div class="waiting-state"><div class="waiting-icon">🏆</div><h3>مسابقه تمام شد!</h3><p>رتبه‌بندی نهایی بر اساس پاسخ‌های صحیح و سرعت پاسخ‌گویی.</p></div>
-      <div class="leaderboard">\${s.leaderboard.map((p,i)=>`<div class="leader-row"><span class="leader-rank">\${i+1}</span><b>\${esc(p.name)}</b><span>\${p.score} امتیاز</span></div>`).join("")}</div>
+      <div class="leaderboard">${s.leaderboard.map((p,i)=>`<div class="leader-row"><span class="leader-rank">${i+1}</span><b>${esc(p.name)}</b><span>${p.score} امتیاز</span></div>`).join("")}</div>
     </div>`;
   }
   const q = s.question;
@@ -284,20 +284,20 @@ function renderQuiz(s) {
   const reveal = s.phase === "reveal";
   return `
     <div class="game-stage">
-      <div class="stage-top"><div><h2>Quiz Battle</h2><p>\${esc(q.category)} · سؤال \${s.index+1} از \${s.total}</p></div><span class="pill \${reveal ? "" : "live"}">\${reveal ? "پاسخ صحیح" : "● در حال پاسخ‌گویی"}</span></div>
+      <div class="stage-top"><div><h2>Quiz Battle</h2><p>${esc(q.category)} · سؤال ${s.index+1} از ${s.total}</p></div><span class="pill ${reveal ? "" : "live"}">${reveal ? "پاسخ صحیح" : "● در حال پاسخ‌گویی"}</span></div>
       <div class="quiz-question">
-        <div class="stage-top"><span class="pill">پاسخ‌ها: \${s.answersCount}/\${room.players.length}</span><span class="timer-number" data-deadline="\${s.deadline}">۱۵ ثانیه</span></div>
-        <div class="quiz-progress"><span data-progress-deadline="\${s.deadline}"></span></div>
-        <h3>\${esc(q.text)}</h3>
+        <div class="stage-top"><span class="pill">پاسخ‌ها: ${s.answersCount}/${room.players.length}</span><span class="timer-number" data-deadline="${s.deadline}">۱۵ ثانیه</span></div>
+        <div class="quiz-progress"><span data-progress-deadline="${s.deadline}"></span></div>
+        <h3>${esc(q.text)}</h3>
         <div class="quiz-options">
-          \${q.options.map((option,i)=>{
+          ${q.options.map((option,i)=>{
             let cls = "quiz-option";
             if (reveal && i === q.correctIndex) cls += " correct";
             if (!reveal && quizSelected) cls += " selected";
-            return `<button class="\${cls}" type="button" data-quiz-answer="\${i}" \${reveal || quizSelected ? "disabled" : ""}><span class="option-letter">\${["الف","ب","ج","د"][i]}</span><span>\${esc(option)}</span></button>`;
+            return `<button class="${cls}" type="button" data-quiz-answer="${i}" ${reveal || quizSelected ? "disabled" : ""}><span class="option-letter">${["الف","ب","ج","د"][i]}</span><span>${esc(option)}</span></button>`;
           }).join("")}
         </div>
-        <div class="quiz-feedback">\${reveal ? "پاسخ صحیح مشخص شد؛ سؤال بعدی به‌زودی شروع می‌شود." : quizSelected ? "پاسخت ثبت شد. منتظر بقیه بازیکن‌ها بمان." : "برای امتیاز سرعتی، زودتر پاسخ درست را انتخاب کن."}</div>
+        <div class="quiz-feedback">${reveal ? "پاسخ صحیح مشخص شد؛ سؤال بعدی به‌زودی شروع می‌شود." : quizSelected ? "پاسخت ثبت شد. منتظر بقیه بازیکن‌ها بمان." : "برای امتیاز سرعتی، زودتر پاسخ درست را انتخاب کن."}</div>
       </div>
     </div>
   `;
@@ -313,30 +313,30 @@ function renderPenalty(s) {
   let result = "";
   if (s.phase === "reveal" && s.reveal) {
     const r = s.reveal;
-    result = `<div class="penalty-result \${r.goal ? "goal" : "save"}"><strong>\${r.goal ? "⚽ گل!" : "🧤 مهار شد!"}</strong><span>\${esc(r.shooterName)} · شوت \${["چپ","وسط","راست"][r.shooterChoice]} · شیرجه \${["چپ","وسط","راست"][r.keeperChoice]}</span></div>`;
+    result = `<div class="penalty-result ${r.goal ? "goal" : "save"}"><strong>${r.goal ? "⚽ گل!" : "🧤 مهار شد!"}</strong><span>${esc(r.shooterName)} · شوت ${["چپ","وسط","راست"][r.shooterChoice]} · شیرجه ${["چپ","وسط","راست"][r.keeperChoice]}</span></div>`;
   } else if (s.phase === "finished") {
-    result = `<div class="penalty-result \${s.winnerId === myId ? "goal" : "save"}"><strong>\${s.winnerId ? (s.winnerId === myId ? "🏆 تو برنده شدی!" : "مسابقه تمام شد") : "بازی مساوی شد"}</strong><span>نتیجه نهایی: \${ownGoals} - \${opponentGoals}</span></div>`;
+    result = `<div class="penalty-result ${s.winnerId === myId ? "goal" : "save"}"><strong>${s.winnerId ? (s.winnerId === myId ? "🏆 تو برنده شدی!" : "مسابقه تمام شد") : "بازی مساوی شد"}</strong><span>نتیجه نهایی: ${ownGoals} - ${opponentGoals}</span></div>`;
   }
   const zones = ["چپ","وسط","راست"];
   const choiceButtons = isChoosing ? zones.map((zone,i)=>`
-    <button class="goal-zone" type="button" data-penalty-zone="\${i}" \${(!keeper && !shooter) || penaltySubmitted ? "disabled" : ""}>
-      <span class="keeper-glove">\${keeper ? "🧤" : shooter ? "⚽" : "•"}</span><span>\${zone}</span><small>\${keeper ? "شیرجه به این سمت" : "شوت به این سمت"}</small>
+    <button class="goal-zone" type="button" data-penalty-zone="${i}" ${(!keeper && !shooter) || penaltySubmitted ? "disabled" : ""}>
+      <span class="keeper-glove">${keeper ? "🧤" : shooter ? "⚽" : "•"}</span><span>${zone}</span><small>${keeper ? "شیرجه به این سمت" : "شوت به این سمت"}</small>
     </button>`).join("") : zones.map((zone,i)=>{
       const r=s.reveal;
       const active=r && (i===r.keeperChoice || i===r.shooterChoice);
-      return `<div class="goal-zone \${active ? "active" : ""}"><span class="keeper-glove">\${r && i===r.shooterChoice ? "⚽" : r && i===r.keeperChoice ? "🧤" : " "}</span><span>\${zone}</span></div>`;
+      return `<div class="goal-zone ${active ? "active" : ""}"><span class="keeper-glove">${r && i===r.shooterChoice ? "⚽" : r && i===r.keeperChoice ? "🧤" : " "}</span><span>${zone}</span></div>`;
     }).join("");
   return `
     <div class="game-stage">
-      <div class="stage-top"><div><h2>Penalty Shootout</h2><p>\${s.suddenDeath ? "ضربات مرگ ناگهانی" : "۵ ضربه برای هر بازیکن"} · نقش تو: \${role}</p></div><span class="pill \${isChoosing ? "live" : ""}">\${s.phase==="finished"?"پایان مسابقه":s.phase==="reveal"?"نتیجه ضربه":"انتخاب هم‌زمان"}</span></div>
+      <div class="stage-top"><div><h2>Penalty Shootout</h2><p>${s.suddenDeath ? "ضربات مرگ ناگهانی" : "۵ ضربه برای هر بازیکن"} · نقش تو: ${role}</p></div><span class="pill ${isChoosing ? "live" : ""}">${s.phase==="finished"?"پایان مسابقه":s.phase==="reveal"?"نتیجه ضربه":"انتخاب هم‌زمان"}</span></div>
       <div class="score-row">
-        <div class="score-chip"><b>\${ownGoals}</b><span>\${esc(getPlayer(myId).name)}</span></div><div class="score-separator">—</div>
-        <div class="score-chip"><b>\${opponentGoals}</b><span>\${esc(opponent?.name || "حریف")}</span></div>
+        <div class="score-chip"><b>${ownGoals}</b><span>${esc(getPlayer(myId).name)}</span></div><div class="score-separator">—</div>
+        <div class="score-chip"><b>${opponentGoals}</b><span>${esc(opponent?.name || "حریف")}</span></div>
       </div>
       <div class="penalty-field">
-        <div class="goal-frame"><div class="goal-zones">\${choiceButtons}</div></div>
-        <p class="penalty-hint">\${isChoosing ? (penaltySubmitted ? "انتخاب تو ثبت شد؛ انتخاب طرف مقابل مخفی است." : (keeper ? "جهت شیرجه دروازه‌بان را انتخاب کن." : shooter ? "محل شوت را انتخاب کن." : "منتظر انتخاب دو بازیکن اصلی بمان.")) : s.phase==="reveal" ? "انتخاب‌ها هم‌زمان آشکار شدند." : "ضربات این مسابقه به پایان رسید."}</p>
-        \${result}
+        <div class="goal-frame"><div class="goal-zones">${choiceButtons}</div></div>
+        <p class="penalty-hint">${isChoosing ? (penaltySubmitted ? "انتخاب تو ثبت شد؛ انتخاب طرف مقابل مخفی است." : (keeper ? "جهت شیرجه دروازه‌بان را انتخاب کن." : shooter ? "محل شوت را انتخاب کن." : "منتظر انتخاب دو بازیکن اصلی بمان.")) : s.phase==="reveal" ? "انتخاب‌ها هم‌زمان آشکار شدند." : "ضربات این مسابقه به پایان رسید."}</p>
+        ${result}
       </div>
       <div class="notice notice-info">انتخاب‌ها تا وقتی هر دو بازیکن تصمیم نگرفته‌اند، برای طرف مقابل مخفی می‌ماند. جهت یکسان = مهار؛ جهت متفاوت = گل.</div>
     </div>
@@ -349,12 +349,12 @@ function renderXO(s) {
   const winnerText = s.phase === "finished" ? (s.winnerId ? (s.winnerId===myId ? "تو برنده شدی!" : "حریف برنده شد") : "بازی مساوی شد") : (isMyTurn ? "نوبت توست" : "نوبت حریف");
   return `
     <div class="game-stage">
-      <div class="stage-top"><div><h2>Tic Tac Toe</h2><p>دوز دونفره · تو \${myMark} هستی</p></div><span class="pill \${isMyTurn && s.phase==="playing" ? "live" : ""}">\${winnerText}</span></div>
-      <div class="score-row"><div class="score-chip"><b style="color:#83c0ff">X</b><span>\${esc(room.players.find(p=>p.mark==="X")?.name || room.players[0]?.name || "")}</span></div><div class="score-chip"><b style="color:#65dfce">O</b><span>\${esc(room.players.find(p=>p.mark==="O")?.name || room.players[1]?.name || "")}</span></div></div>
+      <div class="stage-top"><div><h2>Tic Tac Toe</h2><p>دوز دونفره · تو ${myMark} هستی</p></div><span class="pill ${isMyTurn && s.phase==="playing" ? "live" : ""}">${winnerText}</span></div>
+      <div class="score-row"><div class="score-chip"><b style="color:#83c0ff">X</b><span>${esc(room.players.find(p=>p.mark==="X")?.name || room.players[0]?.name || "")}</span></div><div class="score-chip"><b style="color:#65dfce">O</b><span>${esc(room.players.find(p=>p.mark==="O")?.name || room.players[1]?.name || "")}</span></div></div>
       <div class="xo-board">
-        \${s.board.map((v,i)=>`<button class="xo-cell \${v==="O"?"o":""} \${s.winningLine?.includes(i)?"win":""}" type="button" data-xo-cell="\${i}" \${v || !isMyTurn || s.phase!=="playing" ? "disabled" : ""}>\${esc(v)}</button>`).join("")}
+        ${s.board.map((v,i)=>`<button class="xo-cell ${v==="O"?"o":""} ${s.winningLine?.includes(i)?"win":""}" type="button" data-xo-cell="${i}" ${v || !isMyTurn || s.phase!=="playing" ? "disabled" : ""}>${esc(v)}</button>`).join("")}
       </div>
-      \${s.phase==="finished" ? `<div style="text-align:center"><div class="notice notice-info">\${winnerText}</div>\${room.hostId===myId ? '<button class="primary-button" style="margin-top:12px" data-action="xo-restart">بازی مجدد</button>' : '<p class="panel-subtitle">منتظر میزبان برای شروع مجدد بمان.</p>'}</div>` : ""}
+      ${s.phase==="finished" ? `<div style="text-align:center"><div class="notice notice-info">${winnerText}</div>${room.hostId===myId ? '<button class="primary-button" style="margin-top:12px" data-action="xo-restart">بازی مجدد</button>' : '<p class="panel-subtitle">منتظر میزبان برای شروع مجدد بمان.</p>'}</div>` : ""}
     </div>
   `;
 }
@@ -365,9 +365,9 @@ function renderBGPoint(index, position, s, selected, legal) {
   const classes = ["bg-point",position];
   if (selected === index) classes.push("selected");
   if (isTarget) classes.push("target");
-  const checkers = Array.from({length:Math.min(count,5)},()=>`<i class="checker \${value>0?"white":"black"}"></i>`).join("");
-  return `<button type="button" class="\${classes.join(" ")}" data-bg-point="\${index}" title="خانه \${index+1}">
-    <span class="point-number">\${index+1}</span><span class="checker-stack">\${checkers}</span>\${count>5?`<small>+\${count-5}</small>`:""}
+  const checkers = Array.from({length:Math.min(count,5)},()=>`<i class="checker ${value>0?"white":"black"}"></i>`).join("");
+  return `<button type="button" class="${classes.join(" ")}" data-bg-point="${index}" title="خانه ${index+1}">
+    <span class="point-number">${index+1}</span><span class="checker-stack">${checkers}</span>${count>5?`<small>+${count-5}</small>`:""}
   </button>`;
 }
 function renderBackgammon(s) {
@@ -382,29 +382,29 @@ function renderBackgammon(s) {
   const offCount = s.off[playerIndex];
   const opponent = room.players.find(p=>p.id!==myId);
   const status = s.phase==="finished" ? (s.winnerId===myId ? "تو برنده شدی!" : "حریف برنده شد") : isMyTurn ? (s.dice ? "حرکت مهره‌ها" : "نوبت تو · تاس بریز") : "نوبت حریف";
-  const dice = s.dice ? s.dice.map((d,i)=>`<span class="pill">\${d}</span>`).join("") : "—";
+  const dice = s.dice ? s.dice.map((d,i)=>`<span class="pill">${d}</span>`).join("") : "—";
   return `
     <div class="game-stage">
-      <div class="stage-top"><div><h2>Backgammon</h2><p>تخته‌نرد استاندارد · سفید: \${esc(room.players[0]?.name||"")} · مشکی: \${esc(room.players[1]?.name||"")}</p></div><span class="pill \${isMyTurn && s.phase==="playing" ? "live" : ""}">\${status}</span></div>
+      <div class="stage-top"><div><h2>Backgammon</h2><p>تخته‌نرد استاندارد · سفید: ${esc(room.players[0]?.name||"")} · مشکی: ${esc(room.players[1]?.name||"")}</p></div><span class="pill ${isMyTurn && s.phase==="playing" ? "live" : ""}">${status}</span></div>
       <div class="score-row">
-        <div class="score-chip"><b>\${s.off[0]}</b><span>خارج‌شده سفید</span></div>
-        <div class="score-chip"><b>\${s.off[1]}</b><span>خارج‌شده مشکی</span></div>
-        <div class="score-chip"><b>\${dice}</b><span>تاس‌های باقی‌مانده</span></div>
+        <div class="score-chip"><b>${s.off[0]}</b><span>خارج‌شده سفید</span></div>
+        <div class="score-chip"><b>${s.off[1]}</b><span>خارج‌شده مشکی</span></div>
+        <div class="score-chip"><b>${dice}</b><span>تاس‌های باقی‌مانده</span></div>
       </div>
       <div class="bg-board" aria-label="صفحه تخته نرد">
-        \${top.map((idx,i)=>renderBGPoint(idx,"top",s,bgSelectedSource,legal)).join("")}
-        \${bottom.map((idx,i)=>renderBGPoint(idx,"bottom",s,bgSelectedSource,legal)).join("")}
+        ${top.map((idx,i)=>renderBGPoint(idx,"top",s,bgSelectedSource,legal)).join("")}
+        ${bottom.map((idx,i)=>renderBGPoint(idx,"bottom",s,bgSelectedSource,legal)).join("")}
       </div>
-      <div class="bg-middle"><span>نوار سفید: \${s.bar[0]}</span><span>نوار مشکی: \${s.bar[1]}</span><span>مهره‌های خارج‌شده تو: \${offCount}</span></div>
+      <div class="bg-middle"><span>نوار سفید: ${s.bar[0]}</span><span>نوار مشکی: ${s.bar[1]}</span><span>مهره‌های خارج‌شده تو: ${offCount}</span></div>
       <div class="bg-actions">
-        <button class="primary-button" type="button" data-action="bg-roll" \${!isMyTurn || !!s.dice || s.phase!=="playing" ? "disabled" : ""}>🎲 انداختن تاس</button>
-        <button class="ghost-button" type="button" data-bg-point="bar" \${!isMyTurn || !sourceCounts || !legal.some(m=>m.from==="bar") ? "disabled" : ""}>انتخاب مهره روی بار (\${sourceCounts})</button>
+        <button class="primary-button" type="button" data-action="bg-roll" ${!isMyTurn || !!s.dice || s.phase!=="playing" ? "disabled" : ""}>🎲 انداختن تاس</button>
+        <button class="ghost-button" type="button" data-bg-point="bar" ${!isMyTurn || !sourceCounts || !legal.some(m=>m.from==="bar") ? "disabled" : ""}>انتخاب مهره روی بار (${sourceCounts})</button>
         <button class="ghost-button" type="button" data-bg-point-clear>لغو انتخاب</button>
       </div>
-      \${bgSelectedSource!==null ? `<div class="panel-subtitle" style="margin:13px 0 6px">مقصد مجاز برای مهره انتخاب‌شده:</div><div class="bg-move-list">
-        \${selectedMoves.length ? selectedMoves.map((m,i)=>`<button type="button" class="bg-move" data-bg-move="\${encodeURIComponent(JSON.stringify(m))}">\${m.to==="off"?"خارج‌کردن مهره":"خانه "+(m.to+1)} · تاس \${m.die}</button>`).join("") : '<span class="empty-note">برای این خانه حرکت مجازی وجود ندارد.</span>'}
+      ${bgSelectedSource!==null ? `<div class="panel-subtitle" style="margin:13px 0 6px">مقصد مجاز برای مهره انتخاب‌شده:</div><div class="bg-move-list">
+        ${selectedMoves.length ? selectedMoves.map((m,i)=>`<button type="button" class="bg-move" data-bg-move="${encodeURIComponent(JSON.stringify(m))}">${m.to==="off"?"خارج‌کردن مهره":"خانه "+(m.to+1)} · تاس ${m.die}</button>`).join("") : '<span class="empty-note">برای این خانه حرکت مجازی وجود ندارد.</span>'}
       </div>` : s.dice && isMyTurn ? '<p class="panel-subtitle" style="margin-top:12px">یکی از خانه‌های دارای مهره خودت را انتخاب کن تا حرکت‌های مجاز نمایش داده شوند.</p>' : ""}
-      \${s.phase==="finished" ? `<div class="notice notice-info" style="margin-top:14px">\${status}</div>\${room.hostId===myId?'<button class="primary-button" style="margin-top:12px" data-action="bg-restart">شروع مجدد</button>':'<p class="panel-subtitle">منتظر میزبان برای شروع مجدد بمان.</p>'}` : ""}
+      ${s.phase==="finished" ? `<div class="notice notice-info" style="margin-top:14px">${status}</div>${room.hostId===myId?'<button class="primary-button" style="margin-top:12px" data-action="bg-restart">شروع مجدد</button>':'<p class="panel-subtitle">منتظر میزبان برای شروع مجدد بمان.</p>'}` : ""}
     </div>
   `;
 }
