@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="AMP — مجموعه بازی‌های چندنفره روی شبکه محلی و هات‌اسپات، بدون نیاز به اینترنت هنگام بازی.">
+  <title>AMP — Multiplayer Game Hub</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="AMP home">
+      <span class="brand-mark">A<span>MP</span></span>
+      <span class="brand-caption">MULTIPLAYER ARENA</span>
+    </a>
+    <div class="topbar-right">
+      <span id="connectionBadge" class="connection-badge offline"><i></i><span>در حال اتصال...</span></span>
+      <button id="helpButton" class="icon-button" type="button" aria-label="راهنمای اتصال" title="راهنمای اتصال">?</button>
+    </div>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section class="loading-panel">
+      <div class="loader"></div>
+      <p>در حال آماده‌سازی AMP...</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <form method="dialog" class="dialog-close-row"><button class="icon-button" aria-label="بستن">×</button></form>
+    <div class="eyebrow">LOCAL MULTIPLAYER</div>
+    <h2>اتصال همه دستگاه‌ها با هات‌اسپات</h2>
+    <ol class="help-steps">
+      <li>یک گوشی یا لپ‌تاپ هات‌اسپات را روشن کند.</li>
+      <li>تمام گوشی‌ها و لپ‌تاپ‌هایی که قرار است بازی کنند به همان هات‌اسپات وصل شوند.</li>
+      <li>روی لپ‌تاپی که سرور AMP را اجرا می‌کند، فایل <b>start-amp.bat</b> را باز کنید.</li>
+      <li>آدرس LAN نمایش‌داده‌شده در پنجره سرور را با دستگاه‌های دیگر باز کنید یا QR روی صفحه AMP را اسکن کنید.</li>
+      <li>هر بازیکن وارد اتاق همان بازی شود. اینترنت لازم نیست؛ اما ارتباط محلی بین دستگاه‌ها باید توسط هات‌اسپات مجاز باشد.</li>
+    </ol>
+    <div class="notice notice-warning">اگر هات‌اسپات گزینه Client/AP Isolation داشته باشد و دستگاه‌ها را از هم جدا کند، اتصال محلی کار نمی‌کند. از یک شبکه بدون جداسازی دستگاه‌ها استفاده کنید. در ویندوز نیز دسترسی Node.js به شبکه Private را در Firewall مجاز کنید.</div>
+    <button class="primary-button full" value="close">متوجه شدم</button>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
