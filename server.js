@@ -383,7 +383,7 @@ function getBestTurnMoves(s, player) {
 }
 function startBG(room) {
   const ids = [...room.players.keys()];
-  room.gameState = {...initialBG(), turnId:ids[0], dice:null, lastRoll:null,
+  room.gameState = {...initialBG(), turnId:ids[crypto.randomInt(0, ids.length)], dice:null, lastRoll:null,
     winnerId:null, phase:"playing", lastMove:null};
   room.players.get(ids[0]).mark = "سفید";
   room.players.get(ids[1]).mark = "مشکی";
