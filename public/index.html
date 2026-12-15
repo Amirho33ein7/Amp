@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#090d18">
   <meta name="description" content="AMP — مجموعه بازی‌های چندنفره روی شبکه محلی و هات‌اسپات، بدون نیاز به اینترنت هنگام بازی.">
   <title>AMP — Multiplayer Game Hub</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <div class="ambient ambient-one"></div>
@@ -46,7 +46,29 @@
     <button class="primary-button full" value="close">متوجه شدم</button>
   </dialog>
 
-  <script src="/socket.io/socket.io.js"></script>
-  <script src="/app.js" defer></script>
+  <script src="./socket.io/socket.io.js"></script>
+  <script>
+    if (typeof window.io !== "function") {
+      window.AMP_STATIC_PREVIEW = true;
+      window.io = function () {
+        const handlers = {};
+        const client = {
+          on(name, callback) {
+            handlers[name] = callback;
+            if (name === "connect_error") setTimeout(() => callback(new Error("Static preview")), 0);
+            return client;
+          },
+          emit(name) {
+            if (["room:create", "room:join", "room:start"].includes(name)) {
+              setTimeout(() => handlers["app:error"]?.("این لینک پیش‌نمایش GitHub Pages است. برای بازی چندنفره، سرور AMP را روی لپ‌تاپ اجرا کن و همه دستگاه‌ها را به همان هات‌اسپات وصل کن."), 0);
+            }
+            return client;
+          }
+        };
+        return client;
+      };
+    }
+  </script>
+  <script src="./app.js" defer></script>
 </body>
 </html>
