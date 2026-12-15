@@ -324,7 +324,9 @@ function renderPenalty(s) {
     </button>`).join("") : zones.map((zone,i)=>{
       const r=s.reveal;
       const active=r && (i===r.keeperChoice || i===r.shooterChoice);
-      return `<div class="goal-zone ${active ? "active" : ""}"><span class="keeper-glove">${r && i===r.shooterChoice ? "⚽" : r && i===r.keeperChoice ? "🧤" : " "}</span><span>${zone}</span></div>`;
+      const ball = r && i===r.shooterChoice ? '<span class="ball-flight">⚽</span>' : "";
+      const glove = r && i===r.keeperChoice ? '<span class="keeper-dive">🧤</span>' : "";
+      return `<div class="goal-zone ${active ? "active" : ""}">${ball}${glove}<span>${zone}</span></div>`;
     }).join("");
   return `
     <div class="game-stage">
