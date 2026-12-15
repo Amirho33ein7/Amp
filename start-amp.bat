@@ -18,7 +18,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-if not exist "node_modules\socket.io\package.json" (
+if exist "node_modules\socket.io\package.json" if exist "node_modules\qrcode\package.json" goto deps_ready
   echo [SETUP] Installing AMP dependencies.
   echo This first installation may need internet access.
   call npm install
@@ -29,6 +29,7 @@ if not exist "node_modules\socket.io\package.json" (
   )
 )
 
+:deps_ready
 echo.
 echo [READY] Starting AMP.
 echo Connect all devices to the same Wi-Fi or hotspot.
