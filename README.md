@@ -42,7 +42,7 @@ npm start
 
 1. Turn on Mobile hotspot in Windows.
 2. Connect all phones and any other laptops to that hotspot.
-3. Run `start-amp.bat) on the laptop.
+3. Run `start-amp.bat` on the laptop.
 4. Find the LAN URL printed in the terminal (Windows hotspot commonly has a private address such as `192.168.137.1`, but use the actual address shown on your machine).
 5. Open that URL on every device.
 
